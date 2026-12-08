@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ page.card_name | default: page.title }} - Карта Дня {{ page.date | date: "%d.%m.%Y" }} | {{ site.title }}</title>
-    <meta name="description" content="{{ page.interpretation | strip_html | truncatewords: 30 | default: site.description }}">
+    <meta name="description" content="{{ page.interpretation | strip_html | truncatewords: 30 | default: site.description | escape }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="{{ page.card_name | default: page.title }} - Карта Дня {{ page.date | date: "%d.%m.%Y" }}">
-    <meta property="og:description" content="{{ page.interpretation | strip_html | truncatewords: 30 | default: site.description }}">
+    <meta property="og:description" content="{{ page.interpretation | strip_html | truncatewords: 30 | default: site.description | escape }}">
     <meta property="og:image" content="{{ site.url }}{{ page.card_image | default: '/assets/logo.webp' }}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
     <meta property="og:type" content="article">
